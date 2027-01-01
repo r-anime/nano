@@ -14,6 +14,7 @@ pub async fn note(
     user_id: serenity::UserId,
     mut note: String,
 ) -> Result<(), Error> {
+    ctx.defer().await?;
     // Limit the note length.
     note.truncate(1900);
 

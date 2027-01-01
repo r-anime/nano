@@ -16,6 +16,7 @@ const MAX_REASON_LENGTH: usize = 150;
     required_permissions = "MANAGE_GUILD"
 )]
 pub async fn whois(ctx: Context<'_>, member_id: serenity::UserId) -> Result<(), Error> {
+    ctx.defer().await?;
     let user_id = i64::try_from(member_id.get())?;
     let cases = match database::get_user_modcases(&ctx.data().db, user_id).await {
         Ok(cases) => cases,

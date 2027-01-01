@@ -15,6 +15,7 @@ pub async fn warn(
     #[description = "Warn reason, anything above 1950 characters will be truncated in line wtih Discord's message limit."]
     mut reason: String,
 ) -> Result<(), Error> {
+    ctx.defer().await?;
     let user = ctx.http().get_user(user_id).await?;
     let user_id_db = i64::try_from(user_id.get())?;
     let moderator_id = i64::try_from(ctx.author().id.get())?;

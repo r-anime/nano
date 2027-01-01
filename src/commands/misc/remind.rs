@@ -8,6 +8,7 @@ pub async fn remind(
     #[description = "Reminder message (maximum 1900 characters)"] mut remind_message: String,
     #[description = "When to send the reminder, e.g. 30m, 2h, or 7d"] length: String,
 ) -> Result<(), Error> {
+    ctx.defer().await?;
     let channel_id = i64::try_from(ctx.channel_id().get())?;
     // Truncate the message to stay within Discord's message limit.
     remind_message.truncate(1900);

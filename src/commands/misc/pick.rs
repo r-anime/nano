@@ -6,6 +6,7 @@ pub async fn pick(
     ctx: Context<'_>,
     #[description = "Comma-separated list of options you want to pick from"] pick_list: String,
 ) -> Result<(), Error> {
+    ctx.defer().await?;
     let options: Vec<&str> = pick_list
         .split(',')
         .map(str::trim)

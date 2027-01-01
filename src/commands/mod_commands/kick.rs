@@ -14,6 +14,8 @@ pub async fn kick(
     #[description = "The member to kick"] member: serenity::Member,
     #[description = "Reason for the kick (maximum 512 characters)"] mut reason: String,
 ) -> Result<(), Error> {
+    ctx.defer().await?;
+
     let user_id = i64::try_from(member.user.id.get())?;
     let moderator_id = i64::try_from(ctx.author().id.get())?;
 
