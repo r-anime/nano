@@ -9,6 +9,7 @@ use crate::{Context, Error};
     required_permissions = "BAN_MEMBERS"
 )]
 pub async fn unban(ctx: Context<'_>, user_id: serenity::UserId) -> Result<(), Error> {
+    ctx.defer().await?;
     let data = ctx.data();
     let guild_id = data.guild_id;
 

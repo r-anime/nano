@@ -75,13 +75,17 @@ pub async fn ban(
                     "You have been temporarily banned from the server.\n\
                      Reason: {}\n\
                      Expires: <t:{}:F>\n\
-                     Time remaining: <t:{}:R>",
+                     Time remaining: <t:{}:R>\n\
+                     If you want to appeal, send a message to:\n\
+                     https://www.reddit.com/message/compose?to=r/anime",
                     reason, timestamp, timestamp
                 )
             } else {
                 format!(
                     "You have been permanently banned from the server.\n\
-                     Reason: {}",
+                    Reason: {}\n\
+                    If you want to appeal, send a message to:\n\
+                    https://www.reddit.com/message/compose?to=r/anime",
                     reason
                 )
             };

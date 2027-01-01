@@ -8,6 +8,7 @@ pub async fn roll(
     #[description = "Min (inclusive)"] min: i64,
     #[description = "Max (inclusive)"] max: i64,
 ) -> Result<(), Error> {
+    ctx.defer().await?;
     let actual_min = min.min(max);
     let actual_max = min.max(max);
 
